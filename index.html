@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithematic operations</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <section>
+        <div class="functions">
+            <h1>Arithematic operations</h1>
+           <label class="caption" for="num1">Enter first number:</label>
+           <input type="number" id="num1" >
+           <label class="caption" for="num2">Enter second number:</label>
+           <input type="number" id="num2" >
+           <div class="operators">
+            <button onclick="calculate(1)">+</button>
+            <button onclick="calculate(2)">-</button>
+            <button onclick="calculate(3)">*</button>
+            <button onclick="calculate(4)">/</button>   
+            <button onclick="calculate(5)">%</button>
+            <button onclick="calculate(6)">C</button>
+           </div>
+           <label class="result" for="result">Result:</label>
+           <input type="text" id="result" readonly>
+        </div>
+    </section>
+    <script>
+        function calculate(option){
+            num1.style.border = "";
+            num2.style.border = "";
+            if(isNaN(parseFloat(num1.value) )) {
+                result.value = 'Please enter valid numbers';
+                num1.style.border = "2px solid red";
+                result.value = 'Please enter valid numbers';
+                num1.style.border = "2px solid red";
+                return;
+            }
+            if(isNaN(parseFloat(num2.value) )) {
+                result.value = 'Please enter valid numbers';
+                num2.style.border = "2px solid red";
+                result.value = 'Please enter valid numbers';
+                return;
+            }
+            let res;
+            switch(option){
+                case 1:
+                    res = parseFloat(num1.value) + parseFloat(num2.value);
+                    break;
+                case 2:
+                    res = parseFloat(num1.value) - parseFloat(num2.value);
+                    break;
+                case 3:
+                    res = parseFloat(num1.value) * parseFloat(num2.value);
+                    break;
+                case 4:
+                    res = parseFloat(num1.value) / parseFloat(num2.value);
+                    break;
+                case 5:
+                    res = parseFloat(num1.value) % parseFloat(num2.value);
+                    break;
+                case 6:
+                    num1.value= '';
+                    num2.value= '';
+                    result.value= '';
+                    break;
+                default:
+                    result.value= 'Invalid operation';
+            }
+            if(option>=1 && option<=5){
+                result.value= res;
+            }
+        }
+    </script>
+
+    
+</body>
+</html>
